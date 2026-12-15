@@ -1,0 +1,36 @@
+{% extends "base.html" %}{% block title %}CareerHub | Your next opportunity starts here{% endblock %}{% block content %}
+<section class="hero">
+    <div class="hero-copy"><span class="eyebrow">YOUR CAREER, IN ONE PLACE</span>
+        <h1>Stay informed.<br><em>Stand out.</em> Move forward.</h1>
+        <p>Discover what's happening in the world and create a resume that gets you noticed.</p>
+        <div class="actions"><a class="btn" href="{% url 'register' %}">Create free account</a><a class="btn secondary"
+                                                                                                  href="{% url 'login' %}">Sign
+            in</a></div>
+        <div class="trust">News · Trends · Resume Builder</div>
+    </div>
+    <div class="hero-art">
+        <div class="float-card news-card"><span class="dot"></span> TODAY'S BRIEFING<h3>Know what's moving the
+            world.</h3>
+            <div class="bars"><i></i><i></i><i></i></div>
+        </div>
+        <div class="float-card resume-card"><span class="mini-label">YOUR NEXT CHAPTER</span>
+            <div class="avatar">JD</div>
+            <h3>Jordan Davis</h3>
+            <p>Product Designer</p>
+            <div class="line"></div>
+            <div class="line short"></div>
+            <div class="line"></div>
+            <span class="resume-tag">RESUME READY ✓</span></div>
+    </div>
+</section>
+<section class="features">
+    <div><span>01</span>
+        <h3>Stay up to date</h3>
+        <p>Read current headlines and discover trending topics from one dashboard.</p></div>
+    <div><span>02</span>
+        <h3>Build your resume</h3>
+        <p>Choose a clean template and add your experience, education and skills.</p></div>
+    <div><span>03</span>
+        <h3>Take the next step</h3>
+        <p>Keep your career tools together and get ready for new opportunities.</p></div>
+</section>{% endblock %}

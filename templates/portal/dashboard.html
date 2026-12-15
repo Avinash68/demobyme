@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% block title %}Dashboard | CareerHub{% endblock %}{% block content %}
+<section class="page-head">
+    <div><span class="eyebrow">YOUR DAILY BRIEFING</span>
+        <h1>Good to see you, {{ user.first_name|default:user.username }}.</h1>
+        <p>Here's what's happening today. Explore, learn and keep moving forward.</p></div>
+    <a class="btn" href="{% url 'resume_builder' %}">Build my resume ↗</a></section>
+<div class="dashboard-grid">
+    <section class="panel">
+        <div class="section-title">
+            <div><span class="eyebrow">STAY INFORMED</span>
+                <h2>Top headlines</h2></div>
+            <span class="pill">LIVE RSS</span></div>
+        {% for item in news %}
+        <article class="feed-item">
+            <div><h3><a href="{{ item.link }}" target="_blank" rel="noopener">{{ item.title }}</a></h3>
+                <p>{{ item.published }}</p></div>
+            <a class="arrow" href="{{ item.link }}" target="_blank" rel="noopener">↗</a></article>
+        {% empty %}<p class="muted">News feed is temporarily unavailable. Please refresh in a little while.</p>{% endfor
+        %}
+    </section>
+    <aside class="panel trends"><span class="eyebrow">WHAT'S HOT</span>
+        <h2>Trending in India</h2>{% for item in trends %}<a class="trend-item" href="{{ item.link }}" target="_blank"
+                                                             rel="noopener"><span class="trend-number">{{ forloop.counter|stringformat:"02d" }}</span><span>{{ item.title }}</span><b>↗</b></a>{%
+        empty %}<p class="muted">Trending topics are temporarily unavailable.</p>{% endfor %}<p class="source-note">
+            Sources: Google News and Google Trends RSS.</p></aside>
+</div>{% endblock %}
