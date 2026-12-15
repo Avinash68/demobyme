@@ -1,0 +1,9 @@
+Django
+djangorestframework
+get
+post
+public
+query-string
+request
+requests
+setupfiles
