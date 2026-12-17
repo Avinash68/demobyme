@@ -2,10 +2,24 @@
 <section class="auth-wrap">
     <div class="auth-intro"><span class="eyebrow">WELCOME BACK</span>
         <h1>Your next step awaits.</h1>
-        <p>Sign in to catch up on the latest and continue building your career.</p></div>
-    <form method="post" class="panel auth-form">{% csrf_token %}<h2>Sign in</h2>{% for error in form.non_field_errors %}
-        <p class="error">{{ error }}</p>{% endfor %}{% for field in form %}<label>{{ field.label }}{{ field }}{% for
-            error in field.errors %}<small class="error">{{ error }}</small>{% endfor %}</label>{% endfor %}
+        <p>Sign in to catch up on the latest and continue building your career.</p>
+    </div>
+    <form method="post" class="panel auth-form">{% csrf_token %}
+        <h2>Sign in</h2>
+        {% for error in form.non_field_errors %}
+        <p class="error">{{ error }}</p>
+        {% endfor %}
+        {% for field in form %}
+        <label>{{ field.label }}{{ field }}
+            {% for error in field.errors %}
+            <small class="error">{{ error }}</small>
+            {% endfor %}
+        </label>
+        {% endfor %}
         <button class="btn full">Login</button>
-        <p class="muted center">New here? <a href="{% url 'register' %}">Create an account</a></p></form>
-</section>{% endblock %}
+        <p class="muted center">New here?
+            <a href="{% url 'register' %}">Create an account</a>
+        </p>
+    </form>
+</section>
+{% endblock %}
