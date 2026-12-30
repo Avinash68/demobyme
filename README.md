@@ -6,11 +6,11 @@
 - Registration validation: required fields, unique username/email, password confirmation and Django password validators
 - Login validation and protected dashboard
 - Dashboard with live RSS news and Google Trends India feed (network availability permitting)
+- Public Cricket page with current match scores and full scorecards from Sportscore, plus cricket headlines
 - Resume builder with two layouts, live preview, and browser Print / Save as PDF
 
 ## Setup (Windows PowerShell)
 ```powershell
-cd django_portal
 py -m venv .venv
 .venv\Scripts\Activate.ps1
 pip install -r requirements.txt
